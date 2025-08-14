@@ -1,0 +1,17 @@
+-- LocalScript inside StarterPlayer → StarterPlayerScripts
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- Wait for the Humanoid to load
+local humanoid = character:WaitForChild("Humanoid")
+
+-- Set walkspeed to 45
+humanoid.WalkSpeed = 45
+
+-- Optional: Keep it at 45 in case something changes it
+humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+	if humanoid.WalkSpeed ~= 45 then
+		humanoid.WalkSpeed = 45
+	end
+end)
